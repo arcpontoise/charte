@@ -3,51 +3,89 @@
 # css/tokens.css is generated from this file: run scripts/build_tokens.py after any change.
 
 colors:
-  # Brand blues
-  accent: "#3f60aa"        # light blue: highlights, links, focus, buttons
-  accent-light: "#8fa6dc"  # current item marker on a dark blue band
-  blue: "#1b2b5a"          # dark blue: header bands, table headers, strong elements
-  blue-mid: "#475b8b"
-  ink: "#09132d"           # main text
-  header-text: "#ccd4ea"   # secondary text on a dark blue band
+  # Theme « Sport + Héritage » (2026): dark blue page, light text, yellow accent.
+  # The print section below restores the light palette for paper and PDFs.
+  accent: "#f2c14e"        # yellow: highlights, links, focus, buttons
+  accent-light: "#f2c14e"  # current item marker on a dark band
+  on-accent: "#0d1838"     # text on an accent background (buttons, Contact)
+  blue: "#24376d"          # strong band: table headers, highlighted blocks
+  blue-mid: "#b9c6ea"
+  ink: "#fffdfb"           # main text
+  heading: "#fffdfb"       # headings and summaries
+  header-bg: "#0d1838"     # page header band
+  header-text: "#ccd4ea"   # secondary text on the header band
 
   # Surfaces
-  bg: "#f3ebe7"            # off-white page background
-  card: "#fffdfb"          # cards, tables, inputs
-  pale: "#eef1f8"          # light highlight (hovered tile)
-  hover: "#e8edf7"         # hovered table row
-  highlight: "#fff4d1"     # remarkable row (record, title)
+  bg: "#0d1838"            # page background
+  card: "#1b2b5a"          # cards, tables, inputs
+  pale: "#24376d"          # light highlight (hovered tile)
+  hover: "#24376d"         # hovered table row
+  highlight: "#3a3a2a"     # remarkable row (record, title)
 
   # Neutrals
-  gray: "#3b3f50"          # secondary text
-  gray-soft: "#767e98"     # non-text elements only (insufficient contrast for body text)
-  border: "#acafc1"        # borders and rules
+  gray: "#b9c6ea"          # secondary text
+  gray-soft: "#8798c8"     # non-text elements only
+  border: "#2f437c"        # borders and rules
 
-  # Status
-  danger: "#c00"
-  success: "#1a7a3e"
-  warning: "#a15c00"
+  # Status, readable on the dark surfaces
+  danger: "#ff8a80"
+  success: "#6fd39a"
+  warning: "#f5b25c"
 
   # Medals and podiums
-  gold: "#c99a06"
-  silver: "#8d99a3"
-  bronze: "#a8602d"
+  gold: "#e0b221"
+  silver: "#b3bec7"
+  bronze: "#d98a52"
 
 typography:
-  font-body: 'system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif'
+  font-body: '"Inter", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif'
+  font-heading: '"Space Grotesk", "Inter", sans-serif'
   font-script: '"Caveat", "Segoe Script", "Bradley Hand", cursive'
   font-mono: "ui-monospace, monospace"
   # Embedded font for generated PDFs: identical rendering on every build machine
   font-print: '"Inter", "Segoe UI", "Roboto", sans-serif'
   font-size-base: "16px"
   line-height: "1.55"
-  heading-letter-spacing: "0.03em"
+  heading-letter-spacing: "-0.02em"
+  heading-transform: "none"
 
 sizes:
-  radius: "6px"
-  radius-sm: "4px"
+  radius: "24px"
+  radius-sm: "12px"
   accent-border-width: "4px"  # left/bottom accent border on cards and header
   layout-width: "1240px"
   layout-width-narrow: "720px"  # forms, single-column pages
   logo-height: "64px"
   logo-height-mobile: "44px"
+
+# Paper and PDFs keep the light palette of the previous theme: values used
+# inside @media print only (each name must exist above).
+print:
+  accent: "#3f60aa"
+  accent-light: "#8fa6dc"
+  on-accent: "#fff"
+  blue: "#1b2b5a"
+  blue-mid: "#475b8b"
+  ink: "#09132d"
+  heading: "#1b2b5a"
+  header-bg: "#1b2b5a"
+  bg: "#f3ebe7"
+  card: "#fffdfb"
+  pale: "#eef1f8"
+  hover: "#e8edf7"
+  highlight: "#fff4d1"
+  gray: "#3b3f50"
+  gray-soft: "#767e98"
+  border: "#acafc1"
+  danger: "#c00"
+  success: "#1a7a3e"
+  warning: "#a15c00"
+  gold: "#c99a06"
+  silver: "#8d99a3"
+  bronze: "#a8602d"
+  font-body: 'system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif'
+  font-heading: 'system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif'
+  heading-letter-spacing: "0.03em"
+  heading-transform: "uppercase"
+  radius: "6px"
+  radius-sm: "4px"

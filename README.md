@@ -16,7 +16,7 @@ partir de `index.html`.
 | `tokens.yaml` | Source unique des couleurs, polices et mesures |
 | `css/tokens.css` | Variables CSS **générées** depuis `tokens.yaml`, ne pas modifier à la main |
 | `css/charte.css` | Styles de base et composants communs (stylelint `standard`) |
-| `fonts/` | Polices Caveat (manuscrite) et Inter (PDF), licences OFL dans `fonts/OFL-*.txt` |
+| `fonts/` | Polices Inter (texte), Space Grotesk (titres) et Caveat (manuscrite), licences OFL dans `fonts/OFL-*.txt` |
 | `img/` | Blason, bandeaux FFTA, label Ambition, décor |
 | `index.html` | Page de démonstration (nuancier, composants, menu) |
 | `scripts/build_tokens.py` | Génération et vérification de `css/tokens.css` |
@@ -27,13 +27,19 @@ partir de `index.html`.
 
 ## Principes
 
-- Fond blanc cassé `--bg`, texte bleu nuit `--ink`, bandeaux bleu foncé
-  `--blue` soulignés d'un filet `--accent`.
-- Titres `h1` et `h2` en capitales, accent manuscrit en Caveat (classe
-  `.manuscrit`).
-- Pages web en police système (`--font-body`). Les PDF générés utilisent
-  Inter (`--font-print`), embarquée dans la charte : leur rendu est identique
-  quelle que soit la machine de build.
+- Thème « Sport + Héritage » (2026) à l'écran : fond bleu nuit `--bg`,
+  blocs `--card` aux coins arrondis, texte clair `--ink`, accent jaune
+  `--accent` (liens, boutons, repères) avec un texte `--on-accent` sur fond
+  jaune.
+- Titres en Space Grotesk (`--font-heading`, `--heading`), texte en Inter
+  (`--font-body`), accent manuscrit en Caveat (classe `.manuscrit`).
+- **Impression et PDF** : la section `print` de `tokens.yaml` rend, dans
+  `@media print`, la palette claire d'avant 2026 (fond blanc cassé, texte bleu
+  nuit, bandeaux bleu foncé, titres en capitales). Les décors propres à
+  l'écran (logo sur pastille, en-tête sans filet, blocs sans barre latérale)
+  sont dans le bloc `@media screen` de `css/charte.css`. Les PDF générés
+  utilisent Inter (`--font-print`), embarquée dans la charte : leur rendu est
+  identique quelle que soit la machine de build.
 - `--gray-soft` est réservé aux éléments non textuels : son contraste est
   insuffisant pour du texte.
 - Les variables CSS et les clés de `tokens.yaml` sont en anglais, les classes
