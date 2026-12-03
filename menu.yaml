@@ -83,16 +83,16 @@ entrees:
     liens:
       - libelle: Palmarès
         description: Les résultats des archers de la compagnie
-        lien: https://arcpontoise.github.io/palmares/
+        lien: https://arcpontoise.fr/palmares/
       - libelle: Palmarès national
         description: Podiums et classements aux championnats de France
-        lien: https://arcpontoise.github.io/palmares/national.html
+        lien: https://arcpontoise.fr/palmares/national.html
       - libelle: Records
         description: Les meilleurs scores par discipline
-        lien: https://arcpontoise.github.io/palmares/records.html
+        lien: https://arcpontoise.fr/palmares/records.html
       - libelle: Distinctions
         description: Badges et écussons obtenus
-        lien: https://arcpontoise.github.io/palmares/distinctions.html
+        lien: https://arcpontoise.fr/palmares/distinctions.html
 
   - id: archers
     libelle: Espace archers

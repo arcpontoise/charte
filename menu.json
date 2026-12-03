@@ -113,22 +113,22 @@
       "liens": [
         {
           "libelle": "Palmarès",
-          "lien": "https://arcpontoise.github.io/palmares/",
+          "lien": "https://arcpontoise.fr/palmares/",
           "description": "Les résultats des archers de la compagnie"
         },
         {
           "libelle": "Palmarès national",
-          "lien": "https://arcpontoise.github.io/palmares/national.html",
+          "lien": "https://arcpontoise.fr/palmares/national.html",
           "description": "Podiums et classements aux championnats de France"
         },
         {
           "libelle": "Records",
-          "lien": "https://arcpontoise.github.io/palmares/records.html",
+          "lien": "https://arcpontoise.fr/palmares/records.html",
           "description": "Les meilleurs scores par discipline"
         },
         {
           "libelle": "Distinctions",
-          "lien": "https://arcpontoise.github.io/palmares/distinctions.html",
+          "lien": "https://arcpontoise.fr/palmares/distinctions.html",
           "description": "Badges et écussons obtenus"
         }
       ],
