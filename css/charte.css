@@ -337,6 +337,11 @@ summary.menu-lien::after {
   text-decoration: none;
 }
 
+/* The Contact button is its own marker: no underline nor side bar when its
+   page is the current one */
+.menu-actuel:has(> .menu-contact),
+.menu-actuel > .menu-contact { box-shadow: none; }
+
 main { padding: 1.25rem 1.25rem 1.5rem; }
 
 footer.site {
