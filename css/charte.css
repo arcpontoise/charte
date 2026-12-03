@@ -14,6 +14,22 @@
 }
 
 @font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: Inter;
   src: url("../fonts/inter-400.woff2") format("woff2");
   font-weight: 400;
@@ -39,7 +55,7 @@
 
 /* --- Base ---------------------------------------------------------------- */
 
-:root { color-scheme: light; }
+:root { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -57,9 +73,14 @@ a { color: var(--accent); }
   outline-offset: 2px;
 }
 
+h1, h2, h3 {
+  color: var(--heading);
+  font-family: var(--font-heading);
+}
+
 h1, h2 {
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: var(--heading-transform);
   letter-spacing: var(--heading-letter-spacing);
 }
 
@@ -71,13 +92,9 @@ h1 {
 h2 {
   font-size: 1.2rem;
   margin: 2rem 0 0.6rem;
-  color: var(--blue);
 }
 
-h3 {
-  margin: 1rem 0 0.4rem;
-  color: var(--blue);
-}
+h3 { margin: 1rem 0 0.4rem; }
 
 code {
   font-family: var(--font-mono);
@@ -103,8 +120,8 @@ img { max-width: 100%; }
 
 header.site {
   position: relative;
-  background: var(--blue);
-  color: var(--bg);
+  background: var(--header-bg);
+  color: #fffdfb;
   padding: 1.4rem 1.25rem 1.1rem;
   border-bottom: var(--accent-border-width) solid var(--accent);
 }
@@ -138,9 +155,10 @@ header.site .manuscrit {
 
 header.site .titre {
   margin: 0.15rem 0 0;
+  font-family: var(--font-heading);
   font-size: 1.55rem;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: var(--heading-transform);
   letter-spacing: var(--heading-letter-spacing);
 }
 
@@ -312,8 +330,8 @@ summary.menu-lien::after {
   display: block;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--card);
-  color: var(--blue);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
@@ -382,9 +400,10 @@ footer.site {
 
 .chiffre b {
   display: block;
+  font-family: var(--font-heading);
   font-size: 1.7rem;
   line-height: 1.2;
-  color: var(--blue);
+  color: var(--heading);
 }
 
 .chiffre span {
@@ -413,7 +432,7 @@ footer.site {
 
 .tuiles a b {
   font-size: 1.1rem;
-  color: var(--blue);
+  color: var(--heading);
 }
 
 .tuiles a span {
@@ -457,7 +476,7 @@ summary {
   cursor: pointer;
   font-weight: 600;
   padding: 0.3rem 0;
-  color: var(--blue);
+  color: var(--heading);
 }
 
 /* --- Tables -------------------------------------------------------------- */
@@ -530,8 +549,9 @@ td.num, th.num {
   border: none;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font: inherit;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
@@ -698,16 +718,46 @@ arc-menu:not(:defined) > a:any-link {
 
   .menu-entree:has(> .menu-contact) { margin: 1rem 0 0; }
 
-  .menu-contact {
-    background: var(--accent);
-    color: #fff;
-    text-align: center;
+  .menu-contact { text-align: center; }
+}
+
+/* --- Screen ------------------------------------------------------------- */
+
+/* Decorations of the screen theme only: paper keeps the plain layout */
+@media screen {
+  header.site { border-bottom: 0; }
+
+  header.site .logo {
+    padding: 4px;
+    border-radius: 12px;
+    background: #fffdfb;
+  }
+
+  header.site .manuscrit { color: var(--accent); }
+
+  header.site .titre {
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  /* Plain rounded blocks: no side accent bar on the large radius */
+  .carte,
+  .chiffre,
+  .tuiles a { border: 0; }
+
+  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+  h2 { font-size: clamp(1.35rem, 3vw, 1.6rem); }
+
+  footer.site {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
   }
 }
 
 /* --- Print --------------------------------------------------------------- */
 
 @media print {
+  :root { color-scheme: light; }
   body { background: #fff; }
   nav.site, arc-menu, .menu-global, .formulaire button, .bouton { display: none; }
   header.site { print-color-adjust: exact; }

@@ -20,6 +20,8 @@ TARGET = ROOT / "css" / "tokens.css"
 
 # Allowed sections; token names must be unique across all of them
 SECTIONS = ("colors", "typography", "sizes")
+# Optional section of values for @media print, overriding tokens defined above
+PRINT = "print"
 VALID_NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 HEADER = (
     "/*\n"
@@ -36,31 +38,45 @@ def load(source: Path) -> dict[str, dict[str, str]]:
         raise ValueError(f"{source}: expected a mapping at top level")
     seen: set[str] = set()
     for section, tokens in data.items():
-        if section not in SECTIONS:
+        if section not in (*SECTIONS, PRINT):
             raise ValueError(f"{source}: unknown section {section!r}")
         if not isinstance(tokens, dict):
             raise ValueError(f"{source}: section {section!r} must be a mapping")
         for name, value in tokens.items():
             if not VALID_NAME.match(str(name)):
                 raise ValueError(f"{source}: invalid token name {name!r}")
-            if name in seen:
-                raise ValueError(f"{source}: duplicate token {name!r}")
             if not isinstance(value, str) or not value:
                 raise ValueError(f"{source}: token {name!r} must be a non-empty string")
+            if section == PRINT:
+                continue
+            if name in seen:
+                raise ValueError(f"{source}: duplicate token {name!r}")
             seen.add(name)
+    if PRINT in data:
+        if list(data)[-1] != PRINT:
+            raise ValueError(f"{source}: section {PRINT!r} must come last")
+        unknown = set(data[PRINT]) - seen
+        if unknown:
+            raise ValueError(f"{source}: print tokens not defined above: {sorted(unknown)}")
     return data
 
 
 def render(data: dict[str, dict[str, str]]) -> str:
     """Render the CSS custom properties."""
     lines = [HEADER, ":root {"]
-    for index, (section, tokens) in enumerate(data.items()):
+    sections = [(name, tokens) for name, tokens in data.items() if name != PRINT]
+    for index, (section, tokens) in enumerate(sections):
         if index:
             lines.append("")
         lines.append(f"  /* {section} */")
         for name, value in tokens.items():
             lines.append(f"  --{name}: {value};")
     lines.append("}")
+    if PRINT in data:
+        lines += ["", "/* paper and PDFs */", "@media print {", "  :root {"]
+        for name, value in data[PRINT].items():
+            lines.append(f"    --{name}: {value};")
+        lines += ["  }", "}"]
     return "\n".join(lines) + "\n"
 
 

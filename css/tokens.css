@@ -5,42 +5,81 @@
 
 :root {
   /* colors */
-  --accent: #3f60aa;
-  --accent-light: #8fa6dc;
-  --blue: #1b2b5a;
-  --blue-mid: #475b8b;
-  --ink: #09132d;
+  --accent: #f2c14e;
+  --accent-light: #f2c14e;
+  --on-accent: #0d1838;
+  --blue: #24376d;
+  --blue-mid: #b9c6ea;
+  --ink: #fffdfb;
+  --heading: #fffdfb;
+  --header-bg: #0d1838;
   --header-text: #ccd4ea;
-  --bg: #f3ebe7;
-  --card: #fffdfb;
-  --pale: #eef1f8;
-  --hover: #e8edf7;
-  --highlight: #fff4d1;
-  --gray: #3b3f50;
-  --gray-soft: #767e98;
-  --border: #acafc1;
-  --danger: #c00;
-  --success: #1a7a3e;
-  --warning: #a15c00;
-  --gold: #c99a06;
-  --silver: #8d99a3;
-  --bronze: #a8602d;
+  --bg: #0d1838;
+  --card: #1b2b5a;
+  --pale: #24376d;
+  --hover: #24376d;
+  --highlight: #3a3a2a;
+  --gray: #b9c6ea;
+  --gray-soft: #8798c8;
+  --border: #2f437c;
+  --danger: #ff8a80;
+  --success: #6fd39a;
+  --warning: #f5b25c;
+  --gold: #e0b221;
+  --silver: #b3bec7;
+  --bronze: #d98a52;
 
   /* typography */
-  --font-body: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+  --font-heading: "Space Grotesk", "Inter", sans-serif;
   --font-script: "Caveat", "Segoe Script", "Bradley Hand", cursive;
   --font-mono: ui-monospace, monospace;
   --font-print: "Inter", "Segoe UI", "Roboto", sans-serif;
   --font-size-base: 16px;
   --line-height: 1.55;
-  --heading-letter-spacing: 0.03em;
+  --heading-letter-spacing: -0.02em;
+  --heading-transform: none;
 
   /* sizes */
-  --radius: 6px;
-  --radius-sm: 4px;
+  --radius: 24px;
+  --radius-sm: 12px;
   --accent-border-width: 4px;
   --layout-width: 1240px;
   --layout-width-narrow: 720px;
   --logo-height: 64px;
   --logo-height-mobile: 44px;
+}
+
+/* paper and PDFs */
+@media print {
+  :root {
+    --accent: #3f60aa;
+    --accent-light: #8fa6dc;
+    --on-accent: #fff;
+    --blue: #1b2b5a;
+    --blue-mid: #475b8b;
+    --ink: #09132d;
+    --heading: #1b2b5a;
+    --header-bg: #1b2b5a;
+    --bg: #f3ebe7;
+    --card: #fffdfb;
+    --pale: #eef1f8;
+    --hover: #e8edf7;
+    --highlight: #fff4d1;
+    --gray: #3b3f50;
+    --gray-soft: #767e98;
+    --border: #acafc1;
+    --danger: #c00;
+    --success: #1a7a3e;
+    --warning: #a15c00;
+    --gold: #c99a06;
+    --silver: #8d99a3;
+    --bronze: #a8602d;
+    --font-body: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+    --font-heading: system-ui, -apple-system, "Segoe UI", "Roboto", sans-serif;
+    --heading-letter-spacing: 0.03em;
+    --heading-transform: uppercase;
+    --radius: 6px;
+    --radius-sm: 4px;
+  }
 }
