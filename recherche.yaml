@@ -1,0 +1,30 @@
+---
+# Recherche commune a tous les sites de la compagnie (composant
+# <arc-recherche>, place dans le menu par <arc-menu>).
+# scripts/build_menu.py valide ce fichier et l'integre a js/menu.js.
+#
+# index : les fichiers recherche.json publies par chaque site, charges au
+# premier usage de la recherche. Un site injoignable n'empeche pas les autres.
+#
+# synonymes : groupes de mots equivalents. Un mot cherche trouve aussi les
+# autres mots de son groupe (un mot seul par entree, sans accent requis).
+
+index:
+  - https://arcpontoise.fr/recherche.json
+  - https://infos.arcpontoise.fr/recherche.json
+  - https://arcpontoise.fr/palmares/recherche.json
+
+synonymes:
+  - [tarif, prix, cotisation, licence, cout, montant, inscription]
+  - [planning, horaire, creneau, calendrier, seance]
+  - [entraineur, encadrant, moniteur, coach, entrainement]
+  - [palmares, resultat, podium, medaille, classement]
+  - [contact, courriel, mail, email, telephone]
+  - [acces, adresse, plan, itineraire, venir]
+  - [photo, galerie, album]
+  - [actualite, article, nouvelle]
+  - [parcours, nature, 3d, campagne]
+  - [salle, gymnase, interieur]
+  - [exterieur, terrain, fita, tae]
+  - [debutant, decouverte, initiation, essai]
+  - [jeune, enfant, poussin, benjamin, minime, cadet]

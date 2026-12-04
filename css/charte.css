@@ -342,6 +342,155 @@ summary.menu-lien::after {
 .menu-actuel:has(> .menu-contact),
 .menu-actuel > .menu-contact { box-shadow: none; }
 
+/* --- Shared search (<arc-recherche>, src/arc-recherche.js) ---------------
+   A magnifier among the menu entries opens a dialog over the page: a field,
+   a status line and the results of every site. */
+
+arc-recherche { display: block; }
+
+.menu-loupe {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.recherche-icone {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* Wide screens: the magnifier alone, its label kept for screen readers */
+.menu-loupe-texte,
+.recherche-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.recherche {
+  width: min(42rem, 100% - 2rem);
+  max-height: min(80vh, 46rem);
+  margin: 8vh auto auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 24px 60px rgb(9 19 45 / 45%);
+  color: var(--ink);
+}
+
+.recherche[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.recherche::backdrop { background: rgb(9 19 45 / 60%); }
+
+.recherche-formulaire {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.recherche-formulaire:focus-within { box-shadow: inset 0 -2px var(--accent); }
+
+.recherche-libelle {
+  display: flex;
+  color: var(--gray);
+}
+
+.recherche-saisie {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+/* The field is marked by the line under the form (focus-within) */
+.recherche-saisie:focus-visible { outline: none; }
+
+.recherche-fermer {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--gray);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.recherche-etat {
+  margin: 0;
+  padding: 0.6rem 1.1rem 0;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.recherche-etat:empty { display: none; }
+
+.recherche-resultats {
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.recherche-resultats:empty { padding: 0 0 0.5rem; }
+
+.recherche-resultat {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.recherche-resultat:hover { background: var(--pale); }
+
+/* Inside the scrolling list: the outline is drawn within the result */
+.recherche-resultat:focus-visible {
+  background: var(--pale);
+  outline-offset: -3px;
+}
+
+.recherche-titre {
+  display: block;
+  font-weight: 600;
+}
+
+.recherche-lieu {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+}
+
+.recherche-resume {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
 main { padding: 1.25rem 1.25rem 1.5rem; }
 
 footer.site {
@@ -615,6 +764,12 @@ arc-menu:not(:defined) > a:any-link {
   header.site .manuscrit, header.site .titre { font-size: 1.2rem; }
   main { padding: 1rem 0.75rem 1.25rem; }
 
+  .recherche {
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
+    margin-top: 0.5rem;
+  }
+
   .formulaire button,
   .bouton { width: 100%; }
 }
@@ -724,6 +879,18 @@ arc-menu:not(:defined) > a:any-link {
   .menu-entree:has(> .menu-contact) { margin: 1rem 0 0; }
 
   .menu-contact { text-align: center; }
+
+  /* In the folded panel, the search is an entry like the others */
+  .menu-loupe { width: 100%; }
+
+  .menu-loupe-texte {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
 }
 
 /* --- Screen ------------------------------------------------------------- */
@@ -764,6 +931,6 @@ arc-menu:not(:defined) > a:any-link {
 @media print {
   :root { color-scheme: light; }
   body { background: #fff; }
-  nav.site, arc-menu, .menu-global, .formulaire button, .bouton { display: none; }
+  nav.site, arc-menu, .menu-global, .recherche, .formulaire button, .bouton { display: none; }
   header.site { print-color-adjust: exact; }
 }
