@@ -76,6 +76,9 @@ a { color: var(--accent); }
 h1, h2, h3 {
   color: var(--heading);
   font-family: var(--font-heading);
+
+  /* A title that wraps gets lines of even length, never a word alone */
+  text-wrap: balance;
 }
 
 h1, h2 {
@@ -152,6 +155,12 @@ header.site .manuscrit {
   line-height: 1.1;
   color: var(--header-text);
 }
+
+/* The brand yields room to the menu: when its texts wrap, lines of even
+   length, never a last word alone (« … depuis / 1903 ») */
+header.site .manuscrit,
+header.site .titre,
+header.site .sous-titre { text-wrap: balance; }
 
 header.site .titre {
   margin: 0.15rem 0 0;
