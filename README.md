@@ -21,9 +21,11 @@ partir de `index.html`.
 | `index.html` | Page de démonstration (nuancier, composants, menu) |
 | `scripts/build_tokens.py` | Génération et vérification de `css/tokens.css` |
 | `menu.yaml` | Source unique du menu commun à tous les sites |
+| `recherche.yaml` | Index lus et synonymes de la recherche commune |
 | `src/arc-menu.js` | Composant `<arc-menu>` (ESLint) |
-| `js/menu.js`, `menu.json` | Menu **généré** depuis `menu.yaml` et `src/arc-menu.js`, ne pas modifier à la main |
-| `scripts/build_menu.py` | Validation de `menu.yaml`, génération et vérification de `js/menu.js` et `menu.json` |
+| `src/arc-recherche.js` | Composant `<arc-recherche>` (ESLint) |
+| `js/menu.js`, `menu.json` | Menu et recherche **générés** depuis `menu.yaml`, `recherche.yaml` et `src/`, ne pas modifier à la main |
+| `scripts/build_menu.py` | Validation de `menu.yaml` et `recherche.yaml`, génération et vérification de `js/menu.js` et `menu.json` |
 
 ## Principes
 
@@ -245,6 +247,56 @@ vers le site de la compagnie.
 - Seuls les liens en `https://` sont acceptés à la génération.
 - Une politique CSP doit autoriser le script :
   `script-src 'self' https://charte.arcpontoise.fr`.
+
+## Recherche commune
+
+Le composant `<arc-menu>` place une loupe juste avant le bouton Contact
+(entrée « Rechercher » dans le panneau du mode mobile). La touche `/` ouvre
+aussi la recherche, sauf pendant une saisie. Elle s'affiche dans une boîte de
+dialogue au-dessus de la page et cherche sur tous les sites à la fois.
+
+Au premier usage, le composant charge le fichier `recherche.json` publié par
+chaque site et listé dans `recherche.yaml` (vitrine, infos, palmarès). Un
+site injoignable n'empêche pas de chercher dans les autres. Chaque fichier
+suit ce format :
+
+```json
+{
+  "version": 1,
+  "site": "Informations pratiques",
+  "adresse": "https://infos.arcpontoise.fr/",
+  "pages": [
+    {
+      "titre": "Tarifs des licences 2027",
+      "adresse": "https://infos.arcpontoise.fr/tarifs/",
+      "rubrique": "Tarifs",
+      "resume": "Prix des licences 2027 par catégorie…",
+      "texte": "Texte de la page, 6 000 caractères au plus"
+    }
+  ]
+}
+```
+
+La recherche se fait dans le navigateur : rien de ce qui est tapé ne quitte
+la page. Elle tolère les fautes courantes :
+
+- accents, majuscules et ponctuation ignorés ;
+- singulier et pluriel confondus ;
+- début de mot accepté (`inscri`) ;
+- une lettre de travers à partir de 4 lettres, deux à partir de 8
+  (`tarrif`, `beursaut`, `keerstok`) ;
+- synonymes de `recherche.yaml` : un mot trouve aussi les autres mots de son
+  groupe (`prix` trouve les tarifs, `horaires` le planning).
+
+Le titre compte plus que la rubrique et le résumé, eux-mêmes plus que le
+texte. Tous les mots doivent être trouvés ; sinon, les pages qui en
+contiennent le plus sont proposées comme résultats approchants. Les flèches
+passent du champ aux résultats, Entrée ouvre le premier, Échap ferme.
+
+Sur un site doté d'une politique CSP, `connect-src` doit autoriser
+`https://arcpontoise.fr` et `https://infos.arcpontoise.fr`. Les résultats ne
+sont construits qu'avec `textContent`, et seuls les liens en `https://` des
+index sont repris.
 
 ## Correspondance avec les anciens noms
 

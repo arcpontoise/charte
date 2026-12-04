@@ -1,4 +1,4 @@
-"""Generate js/menu.js and menu.json from menu.yaml.
+"""Generate js/menu.js and menu.json from menu.yaml and recherche.yaml.
 
 Usage:
     python scripts/build_menu.py           # write the generated files
@@ -17,16 +17,20 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "menu.yaml"
+SEARCH_SOURCE = ROOT / "recherche.yaml"
 COMPONENT = ROOT / "src" / "arc-menu.js"
+SEARCH_COMPONENT = ROOT / "src" / "arc-recherche.js"
 TARGET_JS = ROOT / "js" / "menu.js"
 TARGET_JSON = ROOT / "menu.json"
 
 VALID_ID = re.compile(r"^[a-z][a-z0-9-]*$")
+# A synonym is one plain word: lowercase letters and digits, no accent
+VALID_WORD = re.compile(r"^[a-z0-9]+$")
 STYLES = {"bouton"}
 JS_HEADER = (
     "/*\n"
     " * Menu commun - Compagnie d'archers de Pontoise\n"
-    " * GENERATED FILE: edit menu.yaml or src/arc-menu.js,"
+    " * GENERATED FILE: edit menu.yaml, recherche.yaml or src/,"
     " then run scripts/build_menu.py\n"
     " */\n"
 )
@@ -107,20 +111,52 @@ def load(source: Path) -> dict:
     return menu
 
 
+def load_search(source: Path) -> dict:
+    """Load and validate the shared search settings."""
+    data = yaml.safe_load(source.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise MenuError("recherche.yaml: expected a mapping")
+    unknown = set(data) - {"index", "synonymes"}
+    if unknown:
+        raise MenuError(f"recherche.yaml: unknown keys {sorted(unknown)}")
+    indexes = data.get("index")
+    if not isinstance(indexes, list) or not indexes:
+        raise MenuError("recherche.yaml: 'index' must be a non-empty list")
+    search = {"index": [_url(url, f"index[{i}]") for i, url in enumerate(indexes)], "synonymes": []}
+    groups = data.get("synonymes") or []
+    if not isinstance(groups, list):
+        raise MenuError("recherche.yaml: 'synonymes' must be a list")
+    seen: set[str] = set()
+    for index, group in enumerate(groups):
+        where = f"synonymes[{index}]"
+        if not isinstance(group, list) or len(group) < 2:
+            raise MenuError(f"{where}: expected a list of at least two words")
+        words = [str(word) for word in group]
+        for word in words:
+            if not VALID_WORD.match(word) or word in seen:
+                raise MenuError(f"{where}: invalid or repeated word {word!r}")
+            seen.add(word)
+        search["synonymes"].append(words)
+    return search
+
+
 def render_json(menu: dict) -> str:
     return json.dumps(menu, ensure_ascii=False, indent=2) + "\n"
 
 
-def render_js(menu: dict, component: str) -> str:
-    data = json.dumps(menu, ensure_ascii=False, separators=(",", ":"))
+def _module(name: str, data: dict, component: str) -> str:
+    """One component in its own scope, with its data as a constant."""
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     # "</" can never close a <script> element, even if the file is inlined
-    data = data.replace("</", "<\\/")
+    text = text.replace("</", "<\\/")
+    return f'(() => {{\n"use strict";\nconst {name} = {text};\n\n{component.rstrip()}\n}})();\n'
+
+
+def render_js(menu: dict, component: str, search: dict, search_component: str) -> str:
     return (
-        f"{JS_HEADER}(() => {{\n"
-        '"use strict";\n'
-        f"const ARC_MENU = {data};\n\n"
-        f"{component.rstrip()}\n"
-        "})();\n"
+        JS_HEADER
+        + _module("ARC_MENU", menu, component)
+        + _module("ARC_RECHERCHE", search, search_component)
     )
 
 
@@ -131,9 +167,15 @@ def main() -> int:
     args = parser.parse_args()
 
     menu = load(SOURCE)
+    search = load_search(SEARCH_SOURCE)
     outputs = {
         TARGET_JSON: render_json(menu),
-        TARGET_JS: render_js(menu, COMPONENT.read_text(encoding="utf-8")),
+        TARGET_JS: render_js(
+            menu,
+            COMPONENT.read_text(encoding="utf-8"),
+            search,
+            SEARCH_COMPONENT.read_text(encoding="utf-8"),
+        ),
     }
     if args.check:
         stale = [

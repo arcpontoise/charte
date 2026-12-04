@@ -9,6 +9,8 @@
 // README): dropdowns are native <details> elements sharing a name, so they
 // open, close and stay exclusive without JavaScript. This script only adds
 // the mobile "Menu" toggle and closes menus on outside click or Escape.
+// It also places the shared search button before Contact (see
+// src/arc-recherche.js, bundled in the same js/menu.js).
 // Built with DOM APIs and textContent only: no HTML string is ever parsed.
 
 const MOBILE_QUERY = "(max-width: 1200px)";
@@ -106,15 +108,22 @@ function closeGroups(nav) {
   }
 }
 
+// The shared search (<arc-recherche>, src/arc-recherche.js), placed just
+// before the Contact button
+function searchEntry(base) {
+  return el("li", { class: "menu-entree menu-entree-recherche" }, [
+    el("arc-recherche", { site: base }),
+  ]);
+}
+
 function buildNav(menu, current, base) {
   navCount += 1;
   const listId = `menu-global-${navCount}`;
   const groupName = `menu-global-${navCount}`;
-  const list = el(
-    "ul",
-    { class: "menu-liste", id: listId },
-    menu.entrees.map((entry) => buildEntry(entry, current, groupName, base)),
-  );
+  const entries = menu.entrees.map((entry) => buildEntry(entry, current, groupName, base));
+  const contact = menu.entrees.findIndex((entry) => entry.style === "bouton");
+  entries.splice(contact === -1 ? entries.length : contact, 0, searchEntry(base));
+  const list = el("ul", { class: "menu-liste", id: listId }, entries);
   const button = el(
     "button",
     { type: "button", class: "menu-bouton", "aria-expanded": "false", "aria-controls": listId },
