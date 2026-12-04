@@ -277,8 +277,8 @@ suit ce format :
 }
 ```
 
-La recherche se fait dans le navigateur : rien de ce qui est tapé ne quitte
-la page. Elle tolère les fautes courantes :
+La recherche se fait dans le navigateur, sans serveur. Elle tolère les
+fautes courantes :
 
 - accents, majuscules et ponctuation ignorés ;
 - singulier et pluriel confondus ;
@@ -292,6 +292,27 @@ Le titre compte plus que la rubrique et le résumé, eux-mêmes plus que le
 texte. Tous les mots doivent être trouvés ; sinon, les pages qui en
 contiennent le plus sont proposées comme résultats approchants. Les flèches
 passent du champ aux résultats, Entrée ouvre le premier, Échap ferme.
+
+### Mesure des recherches
+
+Sur un site où la mesure d'audience est active (`stats.js` du dépôt
+[stats](https://github.com/arcpontoise/stats), qui ne s'exécute que sur les
+adresses publiées), chaque recherche est enregistrée dans Matomo comme une
+« recherche sur le site », avec son nombre de résultats : elle apparaît dans
+le site Matomo du site et dans « Ensemble des sites ». Les résultats
+approchants comptent pour zéro, pour faire ressortir les recherches sans
+réponse.
+
+- Une recherche n'est envoyée qu'une fois terminée : à l'ouverture d'un
+  résultat ou à la fermeture de la fenêtre, jamais lettre par lettre, et une
+  seule fois pour un même texte.
+- Elle est mise en minuscules et limitée à 100 caractères. Les recherches de
+  moins de 3 caractères ne sont pas envoyées.
+- Les suites de 5 chiffres ou plus (numéros de licence, de téléphone) sont
+  remplacées par `#` ; une recherche contenant une adresse électronique
+  (`@`) n'est pas envoyée.
+- Un visiteur qui a refusé la mesure d'audience n'envoie rien : Matomo
+  applique son refus.
 
 Sur un site doté d'une politique CSP, `connect-src` doit autoriser
 `https://arcpontoise.fr` et `https://infos.arcpontoise.fr`. Les résultats ne

@@ -208,7 +208,14 @@ const ARC_RECHERCHE = {"index":["https://arcpontoise.fr/recherche.json","https:/
 // visitor types: accents and case are ignored, singular and plural match,
 // the start of a word is enough, one or two wrong letters are tolerated
 // (depending on the length of the word) and the synonyms of recherche.yaml
-// widen the query. Nothing typed ever leaves the page.
+// widen the query. The search itself runs in the page.
+// Where the audience measurement of the site runs (stats.js of
+// arcpontoise/stats, which defines window._paq on the published sites
+// only), a search is recorded as a Matomo site search once it is over: when
+// a result is opened or the dialog is closed, never letter by letter. Long
+// runs of digits (licence or phone numbers) are masked and a query holding
+// an e-mail address is not sent; Matomo itself honours the visitor's
+// opt-out.
 // The "/" key opens the search from anywhere on the page.
 // Built with DOM APIs and textContent only: no HTML string is ever parsed.
 
@@ -236,6 +243,10 @@ let loading = null;
 const documents = [];
 let vocabulary = [];
 let failures = 0;
+// Last search sent to the audience measurement
+let reported = "";
+const MIN_REPORTED = 3;
+const MAX_REPORTED = 100;
 const matchCache = new Map();
 
 function el(tag, attributes = {}, children = []) {
@@ -550,6 +561,30 @@ function render(query, base) {
   }
 }
 
+// --- Audience measurement (Matomo site search) -----------------------------
+
+function keywordForStats(query) {
+  const text = query.trim().replace(/\s+/g, " ").toLowerCase();
+  if (text.length < MIN_REPORTED || text.includes("@")) {
+    return "";
+  }
+  return text.replace(/\d{5,}/g, "#").slice(0, MAX_REPORTED);
+}
+
+function reportSearch(query) {
+  const paq = window._paq;
+  const keyword = keywordForStats(query);
+  const ready = documents.length > 0;
+  if (!keyword || keyword === reported || !ready || !paq || typeof paq.push !== "function") {
+    return;
+  }
+  reported = keyword;
+  // Approximate results count as none: the query was not answered
+  const { results, approximate } = search(query);
+  // Sent to every tracker of the page: the site and « Ensemble des sites »
+  paq.push(["trackSiteSearch", keyword, false, approximate ? 0 : results.length]);
+}
+
 function focusables() {
   return [...dialog.querySelectorAll(".recherche-resultat")];
 }
@@ -595,6 +630,13 @@ function buildDialog() {
     }
   });
   close.addEventListener("click", () => node.close());
+  // A search is over when a result is opened or the dialog closed
+  node.addEventListener("close", () => reportSearch(input.value));
+  node.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest(".recherche-resultat")) {
+      reportSearch(input.value);
+    }
+  });
   // A click on the backdrop (outside the box) closes the dialog
   node.addEventListener("click", (event) => {
     if (event.target === node) {
@@ -603,6 +645,11 @@ function buildDialog() {
   });
   // Arrow keys move between the field and the results
   node.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      // Escape first empties a search field: record the query before that
+      reportSearch(input.value);
+      return;
+    }
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") {
       return;
     }
