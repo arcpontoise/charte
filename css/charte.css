@@ -245,7 +245,7 @@ arc-menu:not(:defined) {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem 0.55rem;
   border-radius: var(--radius-sm);
   color: #fff;
   font-size: 0.95rem;
