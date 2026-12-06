@@ -1,15 +1,27 @@
 ---
+# Update proposals, grouped in one pull request per ecosystem (stylelint and
+# its configuration, for instance, must move together); security updates are
+# opened as soon as an advisory is published.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
   - package-ecosystem: pip
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    groups:
+      pip:
+        patterns: ["*"]
